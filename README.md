@@ -26,7 +26,7 @@ Node 18 or newer, and some Claude Code history on the machine. Works on macOS, L
 ## Use it as a Claude Code plugin
 
 ```text
-/plugin marketplace add OWNER/claude-code-wrapped
+/plugin marketplace add yih0nk/claude-code-wrapped
 /plugin install ccwrapped@ccwrapped
 /ccwrapped:wrapped
 ```
