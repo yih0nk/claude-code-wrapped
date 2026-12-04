@@ -1,0 +1,5 @@
+node_modules/
+samples/
+*.png
+.DS_Store
+claude-code-wrapped-*.html

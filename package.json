@@ -1,0 +1,12 @@
+{
+  "name": "ccwrapped",
+  "version": "0.1.0",
+  "description": "Claude Code Wrapped: a year in review of your Claude Code usage. Runs locally, uploads nothing.",
+  "type": "module",
+  "bin": { "ccwrapped": "bin/ccwrapped.mjs" },
+  "files": ["bin", "src", "assets", "skills", ".claude-plugin", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=18" },
+  "keywords": ["claude", "claude-code", "wrapped", "year-in-review", "cli", "stats"],
+  "license": "MIT"
+}
