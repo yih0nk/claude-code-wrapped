@@ -1,0 +1,16 @@
+{
+  "name": "ccwrapped",
+  "owner": {
+    "name": "Yihan Hong"
+  },
+  "metadata": {
+    "description": "Claude Code Wrapped: a local, private year in review of your Claude Code usage."
+  },
+  "plugins": [
+    {
+      "name": "ccwrapped",
+      "source": "./",
+      "description": "Claude Code Wrapped: your year in review, computed locally from your own history."
+    }
+  ]
+}
