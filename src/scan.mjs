@@ -97,5 +97,14 @@ export async function scan(o={}){
     S.sessions++;ts.sort((a,b)=>a-b);let act=0;for(let i=1;i<ts.length;i++){const g=ts[i]-ts[i-1];if(g<5*60e3)act+=g}
     S.totalActiveMs+=act;if(act>S.longest.activeMs)S.longest={activeMs:act,day:dayKey(new Date(ts[0])),prompts:msgs};
   }
+  // older prompts survive in history.jsonl after transcripts are pruned
+  for(const d of dirs){let raw;try{raw=fs.readFileSync(path.join(d,'history.jsonl'),'utf8')}catch{continue}
+    const cut=S.earliest?+S.earliest:Infinity;
+    for(const line of raw.split('\n')){if(!line)continue;let h;try{h=JSON.parse(line)}catch{continue}
+      const tsn=typeof h.timestamp==='number'?h.timestamp:Date.parse(h.timestamp);if(!tsn||tsn>=cut||tsn<from||tsn>=to||typeof h.display!=='string')continue;
+      const when=new Date(tsn);const txt=h.display.trim();
+      if(txt.startsWith('/')){inc(S.slash,txt.slice(1).split(/\s/)[0]);continue}if(txt.startsWith('!')){S.bang++;continue}
+      if(promptStats(S,txt,when,o)){S.historyPrompts++;inc(S.projects,h.project?base(h.project):'?');if(!S.first||when<S.first)S.first=when;if(!S.last||when>S.last)S.last=when}
+    }}
   return S;
 }
