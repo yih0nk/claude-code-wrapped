@@ -13,6 +13,17 @@ const BUILTIN=new Set('model clear compact exit quit resume init review help con
 const top=(o,n)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
 const lv=(x,steps)=>{let k=0;for(const s of steps)if(x>=s)k++;return k};
 
+export const ARCHETYPES={
+ agent:{name:'AGENT MAXXER',cls:'10X ORCHESTRATOR',tag:"Doesn't write code. Manages it.",quip:"doesn't write code. manages it."},
+ bash:{name:'BASH GOBLIN',cls:'TERMINAL DWELLER',tag:'Lives in the shell. Pays no rent.',quip:'the shell is home now.'},
+ night:{name:'NIGHT SHIFT',cls:'3AM ENGINEER',tag:'Ships when the standup is asleep.',quip:'sleep is a skill issue.'},
+ novelist:{name:'PROMPT NOVELIST',cls:'CONTEXT MAXIMALIST',tag:'Every prompt is a design doc.',quip:'tl;dr? never heard of it.'},
+ esc:{name:'ESC SPAMMER',cls:'BACKSEAT DRIVER',tag:'Trusts the process for about 4 seconds.',quip:'let it cook. just once.'},
+ polite:{name:'POLITE KING',cls:'SAFE WHEN THE ROBOTS RISE',tag:'Says please to a language model.',quip:'manners maxxing. respect.'},
+ yolo:{name:'YOLO SHIPPER',cls:'MAIN BRANCH ENJOYER',tag:'Permissions skipped. Prod is the test env.',quip:'lgtm, ship it.'},
+ architect:{name:'VIBE ARCHITECT',cls:'PLAN MODE PHILOSOPHER',tag:'Reads ten files to change one line.',quip:'measure twice, vibe once.'},
+ grinder:{name:'LOCKED-IN GRINDER',cls:'STREAK DEFENDER',tag:'Has not missed a day. Has not seen the sun.',quip:'no days off. no grass either.'},
+ tourist:{name:'CASUAL ENJOYER',cls:'TOUCHES GRASS',tag:'Opens the terminal, asks one thing, leaves.',quip:'healthy. suspicious, but healthy.'}};
 
 export function finalize(S,o={}){
   const dayKeys=Object.keys(S.days).sort();const P=Math.max(1,S.prompts);
@@ -44,6 +55,14 @@ export function finalize(S,o={}){
     yoloShare:S.modePrompts?S.yolo/S.modePrompts:0,
     focus:{projects:Object.keys(S.projects).length,topShare:projTop[0]?projTop[0][1]/P:0,names:o.names?projTop.map(([name,n])=>({name,share:n/P})):null},
     hideCost:!!o.hideCost,handle:o.handle||null};
+  // archetype: each score is "how far past the bar", highest wins
+  const perSess=x=>x/Math.max(1,S.sessions);const T=S.tools;
+  const sc={agent:perSess(subagents)/0.5,bash:W.bashShare/0.6,night:W.nightShare/0.3,novelist:W.prompt.avgChars/650,esc:(S.interrupts/P)/0.08,polite:((S.please+S.thanks)/P)/0.12,
+    yolo:Math.max(W.yoloShare/0.6,(S.commits/Math.max(1,W.activeDays))/12),architect:Math.max(perSess(S.planModes)/0.3,((T.Read||0)+(T.Grep||0)+(T.Glob||0))/Math.max(1,3*((T.Edit||0)+(T.Write||0)))),grinder:spanDays>=14?(best.len/spanDays)/0.6:0};
+  let key=top(sc,1)[0];key=S.prompts<20||!key||key[1]<0.75?'tourist':key[0];if(o.archetype&&ARCHETYPES[o.archetype])key=o.archetype;
+  W.archetype={key,...ARCHETYPES[key]};
+  W.bars=[['GRIND',lv(best.len,[2,4,7,10,14,21,30,45,60,90]),best.len+'-day streak'],['SHIP',lv(S.linesAdded,[100,500,2e3,5e3,1e4,3e4,6e4,1e5,3e5,1e6]),'+'+S.linesAdded.toLocaleString('en-US')+' lines'],['YAP',lv(S.prompts,[20,60,150,300,600,1200,2500,5e3,1e4,2e4]),S.prompts.toLocaleString('en-US')+' prompts'],
+    ['DELEGATE',lv(subagents,[1,3,8,20,40,80,150,300,500,800]),subagents.toLocaleString('en-US')+' subagents'],['NIGHT OWL',Math.min(10,Math.round(W.nightShare*25)),Math.round(W.nightShare*100)+'% after 11pm'],['MANNERS',Math.min(10,Math.round((S.please+S.thanks)/P*60)),S.please+' pleases']];
   const A=[];const add=(c,w,t,d)=>{if(c)A.push({w,t,d})};
   add(best.len>=7,best.len,'NO GRASS TOUCHED',best.len+' days straight');add(subagents>=20,subagents/4,'MIDDLE MANAGEMENT',subagents.toLocaleString('en-US')+' subagents deployed');
   add(S.interrupts>=10,S.interrupts/3,'RAGE QUIT','hit esc '+S.interrupts+' times');add(prs>=5,prs,'LGTM SPEEDRUN',prs+' PRs opened');
