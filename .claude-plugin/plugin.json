@@ -1,6 +1,6 @@
 {
   "name": "ccwrapped",
   "description": "Claude Code Wrapped: your year in review, computed locally from your own history.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "Yihan Hong" }
 }
