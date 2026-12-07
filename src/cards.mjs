@@ -1,6 +1,6 @@
 import {n,compact,usd,esc,P,crab,fontCSS,MONO,heatHTML,rangeLabel,yy} from './ui.mjs';
 const head=(t,css)=>`<!doctype html><html><head><meta charset="utf-8"><title>${t}</title><style>${fontCSS()}*{box-sizing:border-box;margin:0;padding:0;font-variant-ligatures:none}html,body{background:#0d0d0c}body{display:flex;justify-content:center}.card{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:${MONO}}.pxt{display:inline-block;vertical-align:middle}.hm{display:grid;grid-template-rows:repeat(7,var(--c));grid-auto-flow:column;grid-auto-columns:var(--c);gap:var(--g)}.hm .lx{visibility:hidden}${css}</style></head><body>`;
-const credit=W=>(W.handle?esc(W.handle)+' · ':'')+'npx ccwrapped';
+const credit=W=>(W.handle?esc(W.handle)+' · ':'')+'npx wrapped-cc';
 const DOTS=`content:'';position:absolute;inset:0;background:radial-gradient(#141413 1.6px,#0000 1.7px) 0 0/14px 14px;opacity:.13`;
 
 export function receipt(W){

@@ -3,7 +3,7 @@
 Your year in Claude Code, as an animated story and three cards you can post.
 
 ```bash
-npx ccwrapped
+npx wrapped-cc
 ```
 
 That is the whole install. It reads the history Claude Code already keeps on your machine, opens a page in your browser, and uploads nothing.

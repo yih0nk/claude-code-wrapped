@@ -1,9 +1,10 @@
 {
-  "name": "ccwrapped",
+  "name": "wrapped-cc",
   "version": "0.1.0",
   "description": "Claude Code Wrapped: a year in review of your Claude Code usage. Runs locally, uploads nothing.",
   "type": "module",
   "bin": {
+    "wrapped-cc": "bin/ccwrapped.mjs",
     "ccwrapped": "bin/ccwrapped.mjs"
   },
   "files": [

@@ -62,7 +62,7 @@ ${bars.map((x,i)=>`<div class="st"><b>${P(x[0],3)}</b>${seg(x[1],3600+i*250)}<sp
 export function renderPage(W){
   const J=o=>JSON.stringify(o).replace(/</g,'\\u003c').replace(/[\u2028\u2029]/g,'');
   const names=Object.values(ARCHETYPES).map(a=>a.name).filter(x=>x!==W.archetype.name);const longest=Math.max(...W.archetype.name.split(' ').map(x=>x.length));
-  const share=`My Claude Code Wrapped: ${W.archetype.name}. ${n(W.prompts)} prompts, ${W.streak.len}-day streak, ${compact(W.tokensOut)} tokens out.\n\nGet yours: npx ccwrapped`;
+  const share=`My Claude Code Wrapped: ${W.archetype.name}. ${n(W.prompts)} prompts, ${W.streak.len}-day streak, ${compact(W.tokensOut)} tokens out.\n\nGet yours: npx wrapped-cc`;
   const pixelSrc=read('./pixel.mjs').replace(/^export /gm,'');
   const yr=String(W.range.last||W.year||'').slice(0,4);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Claude Code Wrapped ${yr}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>${fontCSS()}${read('./web/style.css')}</style></head><body>

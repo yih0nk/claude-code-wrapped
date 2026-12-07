@@ -3,9 +3,9 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 import {scan,claudeDirs} from '../src/scan.mjs'; import {finalize} from '../src/stats.mjs'; import {renderPage} from '../src/render.mjs';
 
 const VERSION=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
-const HELP=`ccwrapped ${VERSION} — your Claude Code year in review. Runs locally, uploads nothing.
+const HELP=`wrapped-cc ${VERSION} — your Claude Code year in review. Runs locally, uploads nothing.
 
-Usage: npx ccwrapped [options]
+Usage: npx wrapped-cc [options]
 
   --year <yyyy>      year to wrap (default: this year)
   --all              everything on disk, ignoring the year
